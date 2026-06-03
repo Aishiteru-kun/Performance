@@ -1,0 +1,13 @@
+stages:
+  - build
+
+build:linux:
+  stage: build
+  image: ubuntu:24.04
+  before_script:
+    - apt-get update
+    - apt-get install -y clang cmake ninja-build
+  script:
+    - cmake -S . -B build -G Ninja -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_BUILD_TYPE=Release
+    - cmake --build build --target bench_all Performance
+    - ctest --test-dir build --output-on-failure
